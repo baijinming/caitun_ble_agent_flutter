@@ -1,0 +1,22 @@
+PODS:
+  - caitun_ble_agent_flutter (0.0.1):
+    - Flutter
+  - Flutter (1.0.0)
+
+DEPENDENCIES:
+  - caitun_ble_agent_flutter (from `.symlinks/plugins/caitun_ble_agent_flutter/ios`)
+  - Flutter (from `Flutter`)
+
+EXTERNAL SOURCES:
+  caitun_ble_agent_flutter:
+    :path: ".symlinks/plugins/caitun_ble_agent_flutter/ios"
+  Flutter:
+    :path: Flutter
+
+SPEC CHECKSUMS:
+  caitun_ble_agent_flutter: c2b095d1131e764fb117f7ae00975fc4833b7f7f
+  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+
+PODFILE CHECKSUM: 8a1940628b81389d4af7ba4fac6ed1cc8374cca0
+
+COCOAPODS: 1.16.2

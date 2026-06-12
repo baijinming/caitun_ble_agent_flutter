@@ -1,0 +1,66 @@
+group 'com.caitun.ble_agent_flutter'
+version '1.0-SNAPSHOT'
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+
+android {
+    namespace 'com.caitun.ble_agent_flutter'
+    compileSdk 36
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        minSdkVersion 29
+    }
+}
+
+rootProject.allprojects {
+    repositories {
+        maven {
+            url "${project(':caitun_ble_agent_flutter').projectDir}/maven-repo"
+        }
+    }
+}
+
+dependencies {
+    // BleAgent SDK 依赖 - 通过本地 Maven 仓库引用
+    implementation 'com.caitun:ble-agent:1.0.0'
+    implementation 'com.caitun:jl-audio-decode:2.1.0'
+    implementation 'com.caitun:opus:1.0.0'
+
+    // Kotlin runtime（建议显式）
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.22"
+
+    // OkHttp 依赖
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+
+    // Jackson 依赖
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.15.2'
+    implementation 'com.fasterxml.jackson.core:jackson-annotations:2.15.2'
+}
+
+
+configurations.all {
+    resolutionStrategy {
+        force 'com.squareup.okhttp3:okhttp:4.12.0'
+        force 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+
+        force 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+        force 'com.fasterxml.jackson.core:jackson-core:2.15.2'
+        force 'com.fasterxml.jackson.core:jackson-annotations:2.15.2'
+    }
+}
